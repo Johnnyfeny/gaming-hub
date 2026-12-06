@@ -1,122 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Gaming Hub helps you discover video games and explore your next favorite title.">
-  <title>Gaming Hub | Discover Your Next Game</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="Gaming Hub home">
-      <span class="brand-mark">G</span>
-      <span>GAMING<span class="brand-accent">HUB</span></span>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="active" href="#discover">Discover</a>
-      <a href="#games">Games</a>
-      <a href="#about">About</a>
-    </nav>
-    <a class="header-link" href="#games">Explore games <span aria-hidden="true">↗</span></a>
-  </header>
 
-  <main>
-    <section class="hero" id="discover">
-      <div class="hero-glow"></div>
-      <div class="hero-content">
-        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT ADVENTURE STARTS HERE</p>
-        <h1>Find your next<br><span>favorite game.</span></h1>
-        <p class="hero-copy">Discover new worlds, explore different genres, and find a game worth playing.</p>
-        <a class="primary-button" href="#games">Browse games <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-side-note" aria-hidden="true">
-        <span class="side-line"></span>
-        <span>DISCOVER · EXPLORE · PLAY</span>
-      </div>
-      <div class="hero-orb orb-one"></div>
-      <div class="hero-orb orb-two"></div>
+    <!-- Website heading and navigation -->
+    <header>
+        <h1>Gaming Hub</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#games">Games</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <!-- Introduction -->
+    <section id="home" class="welcome">
+        <h2>Welcome to Gaming Hub!</h2>
+        <p>Find and explore different video games. Search for a game or browse the list below.</p>
     </section>
 
-    <section class="games-section" id="games">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">THE GAME LIBRARY</p>
-          <h2>Explore games<span class="heading-period">.</span></h2>
-          <p class="section-copy">A hand-picked starting collection of games to explore.</p>
+    <!-- Search and game filters -->
+    <main id="games">
+        <h2>Explore Games</h2>
+
+        <div class="search-area">
+            <input type="text" id="searchInput" placeholder="Search for a game...">
+
+            <select id="genreFilter">
+                <option value="all">All Genres</option>
+                <option value="Action">Action</option>
+                <option value="Adventure">Adventure</option>
+                <option value="RPG">RPG</option>
+                <option value="Shooter">Shooter</option>
+                <option value="Strategy">Strategy</option>
+                <option value="Simulation">Simulation</option>
+            </select>
+
+            <button id="searchButton">Search</button>
         </div>
-        <div class="library-count"><strong id="game-count">12</strong><span> GAMES TO DISCOVER</span></div>
-      </div>
 
-      <div class="toolbar">
-        <label class="search-box" for="search-input">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="search-input" type="search" placeholder="Search for a game..." autocomplete="off">
-          <kbd>SEARCH</kbd>
-        </label>
-        <label class="filter-label" for="genre-filter">GENRE</label>
-        <select id="genre-filter" aria-label="Filter games by genre">
-          <option value="all">All genres</option>
-          <option value="Action">Action</option>
-          <option value="Adventure">Adventure</option>
-          <option value="RPG">RPG</option>
-          <option value="Shooter">Shooter</option>
-          <option value="Strategy">Strategy</option>
-          <option value="Simulation">Simulation</option>
-        </select>
-      </div>
+        <p id="gameCount"></p>
 
-      <div class="category-row" aria-label="Quick genre filters">
-        <button class="category-chip selected" data-genre="all" type="button">All games</button>
-        <button class="category-chip" data-genre="Action" type="button">Action</button>
-        <button class="category-chip" data-genre="Adventure" type="button">Adventure</button>
-        <button class="category-chip" data-genre="RPG" type="button">RPG</button>
-        <button class="category-chip" data-genre="Shooter" type="button">Shooter</button>
-        <button class="category-chip" data-genre="Strategy" type="button">Strategy</button>
-      </div>
+        <!-- JavaScript adds the game cards here -->
+        <div id="gameList" class="game-list"></div>
+        <p id="noResults" hidden>No games found. Try another search.</p>
+    </main>
 
-      <div class="game-grid" id="game-grid" aria-live="polite"></div>
-      <div class="empty-state" id="empty-state" hidden>
-        <div class="empty-icon">⌕</div>
-        <h3>No games found</h3>
-        <p>Try another title or choose a different genre.</p>
-        <button class="text-button" id="reset-filters" type="button">Clear filters</button>
-      </div>
+    <!-- About the website -->
+    <section id="about" class="about">
+        <h2>About Gaming Hub</h2>
+        <p>Gaming Hub is a website that helps people discover video games. Users can search for games, look through different genres, and learn more about each game.</p>
     </section>
 
-    <section class="about-section" id="about">
-      <div class="about-icon">✦</div>
-      <div>
-        <p class="eyebrow">ABOUT GAMING HUB</p>
-        <h2>More games. More worlds.<br><span>More to discover.</span></h2>
-      </div>
-      <p class="about-copy">Gaming Hub is a simple place to browse video game titles, discover different genres, and learn a little more about each game before you play.</p>
-    </section>
-  </main>
+    <footer>
+        <p>Gaming Hub - 2026</p>
+    </footer>
 
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="#"><span class="brand-mark">G</span><span>GAMING<span class="brand-accent">HUB</span></span></a>
-    <p>Made for gamers who love discovering something new.</p>
-    <span class="footer-year">GAMING HUB © 2026</span>
-  </footer>
+    <!-- Game information popup -->
+    <div id="gameDetails" class="popup" hidden>
+        <div class="popup-content">
+            <button id="closeButton" class="close-button">X</button>
+            <h2 id="detailTitle"></h2>
+            <p id="detailGenre"></p>
+            <p id="detailDescription"></p>
+        </div>
+    </div>
 
-  <div class="modal-backdrop" id="game-modal" hidden>
-    <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" type="button" aria-label="Close game details">×</button>
-      <div class="modal-art" id="modal-art"><span class="modal-art-label">GAME SPOTLIGHT</span></div>
-      <div class="modal-content">
-        <p class="eyebrow" id="modal-genre">GAME DETAILS</p>
-        <h2 id="modal-title">Game title</h2>
-        <p id="modal-description"></p>
-        <div class="detail-row"><span>GENRE</span><strong id="modal-genre-detail"></strong></div>
-        <div class="detail-row"><span>PLATFORM</span><strong id="modal-platform"></strong></div>
-        <button class="primary-button modal-done" id="modal-done" type="button">Back to games <span aria-hidden="true">←</span></button>
-      </div>
-    </section>
-  </div>
 </body>
 </html>
